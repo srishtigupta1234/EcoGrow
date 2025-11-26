@@ -1,0 +1,61 @@
+
+.navbar {
+  background: #f0f8f3;
+  padding: 16px 40px;
+  border-bottom: 2px solid #c7e6c3;
+  
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e5f1e;
+}
+
+.leaf-icon {
+  font-size: 28px;
+  color: #1e5f1e;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  font-size: 18px;
+  text-decoration: none;
+  color: #2d3e2d;
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 4px;
+  transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #1e5f1e;
+}
+
+.active-link {
+  color: #1e5f1e;
+}
+
+.active-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 3px;
+  width: 100%;
+  background-color: #1e5f1e;
+  border-radius: 2px;
+}

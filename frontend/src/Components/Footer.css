@@ -1,0 +1,120 @@
+.footer {
+  background: #f4f8f3;
+  color: #2d3e2d;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  padding: 50px 60px;
+  border-top: 3px solid #c9e7c6;
+}
+
+/* BRAND LOGO */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1e5f1e;
+}
+
+.leaf-icon {
+  font-size: 30px;
+  color: #1e5f1e;
+}
+
+/* COLUMNS */
+.footer-col h3 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e5f1e;
+}
+
+.footer-col p,
+.footer-col ul li {
+  font-size: 15px;
+  color: #2d3e2d;
+  margin-bottom: 8px;
+}
+
+/* LINKS */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #2d3e2d;
+  transition: 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #1e5f1e;
+  font-weight: 600;
+}
+
+/* SOCIAL ICONS */
+.footer-social {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.footer-social a {
+  font-size: 20px;
+  color: #1e5f1e;
+  transition: 0.3s;
+}
+
+.footer-social a:hover {
+  transform: scale(1.2);
+}
+
+/* NEWSLETTER */
+.footer-input {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.footer-input input {
+  padding: 10px;
+  border: 1px solid #aacfa8;
+  border-radius: 5px;
+  width: 100%;
+}
+
+.footer-input button {
+  padding: 10px 20px;
+  border: none;
+  background: #1e5f1e;
+  color: white;
+  font-weight: 600;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.footer-input button:hover {
+  background: #174e17;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .footer {
+    padding: 40px 20px;
+  }
+
+  .footer-input {
+    flex-direction: column;
+  }
+
+  .footer-input button {
+    width: 100%;
+  }
+}
