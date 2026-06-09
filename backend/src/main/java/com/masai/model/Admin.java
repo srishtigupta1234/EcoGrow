@@ -20,18 +20,18 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Admin {
-	
+
 	@Id
-	@GeneratedValue(strategy=GenerationType.AUTO)
+	@GeneratedValue(strategy = GenerationType.AUTO)
 	@JsonIgnore
 	private Integer admin_Id;
-	private String username;
+	private String email;
 	private String password;
-	
+
 	@OneToMany
 	@JsonIgnore
 	private List<Customers> cs = new ArrayList<>();
-	
+
 	@OneToMany
 	@JsonIgnore
 	private List<Planter> pl = new ArrayList<>();

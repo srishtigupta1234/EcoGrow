@@ -1,0 +1,684 @@
+/* Import Modern Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================================================
+   1. Global Base Style Overrides
+   ========================================================================== */
+.home {
+  font-family: "Poppins", sans-serif;
+  color: #2d3e2d;
+  background-color: #ffffff;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   2. Premium Hero Section
+   ========================================================================== */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 8%;
+  background: linear-gradient(135deg, #f0f8f3 0%, #eef7f0 100%);
+  gap: 40px;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 650px;
+}
+
+.hero-content h1 {
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #1e5f1e;
+  margin: 0 0 20px 0;
+}
+
+.hero-content h1 span {
+  color: #0e4a0e;
+  position: relative;
+  display: inline-block;
+}
+
+.hero-content h1 span::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: rgba(46, 125, 50, 0.15);
+  z-index: -1;
+  border-radius: 4px;
+}
+
+.hero-content p {
+  width: 90%;
+  margin: 0 0 30px 0;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #556b55;
+}
+
+.shop-btn {
+  background: linear-gradient(135deg, #2e7d32, #1e5f1e);
+  color: #fff;
+  padding: 14px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 30px; /* Modern pill style shape */
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(30, 95, 30, 0.2);
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.shop-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(30, 95, 30, 0.35);
+  background: linear-gradient(135deg, #1e5f1e, #174e17);
+}
+
+.hero-img {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-img img {
+  width: 520px;
+  height: 400px;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: 30px 100px 30px 30px; /* Artistic modern container shaping */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
+}
+
+.hero-img img:hover {
+  transform: scale(1.02) rotate(1deg);
+}
+
+/* ==========================================================================
+   3. Brand Mission (About) Section
+   ========================================================================== */
+.about {
+  text-align: center;
+  padding: 80px 8% 40px 8%;
+  max-width: 900px;
+  margin: auto;
+}
+
+.about h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1e5f1e;
+  margin-bottom: 15px;
+}
+
+.about p {
+  width: 85%;
+  margin: auto;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #667a66;
+}
+
+/* ==========================================================================
+   4. High-Performance Feature Grid
+   ========================================================================== */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+  padding: 40px 8% 80px 8%;
+}
+
+.feature-card {
+  background: #ffffff;
+  border: 1px solid rgba(199, 230, 195, 0.4);
+  border-radius: 20px;
+  padding: 35px 25px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.02);
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  background: #f6fbf5;
+  border-color: #c7e6c3;
+  box-shadow: 0 15px 35px rgba(46, 125, 50, 0.08);
+}
+
+.icon {
+  font-size: 42px;
+  color: #2e7d32;
+  margin-bottom: 18px;
+  background: #e8f5e9;
+  padding: 14px;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-card h3 {
+  color: #1e5f1e;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0 0 10px 0;
+}
+
+.feature-card p {
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==========================================================================
+   5. Dynamic Products Preview Area
+   ========================================================================== */
+.products-preview {
+  padding: 60px 8%;
+  background: #fafdfa;
+}
+
+/* Modernized flex-header to align layout elements on edges correctly */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.section-header h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1e5f1e;
+  margin: 0;
+}
+
+.view-all-btn {
+  background: transparent;
+  color: #2e7d32;
+  border: 2px solid #2e7d32;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.view-all-btn:hover {
+  background: #2e7d32;
+  color: white;
+}
+
+/* Clean up dynamic multi-item standard layout rules */
+.product-grid {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.product-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid rgba(199, 230, 195, 0.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: #c7e6c3;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 15px;
+  background-color: #f9f9f9;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  flex-grow: 1;
+}
+
+.product-type {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #7da87d;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.product-info h3 {
+  font-size: 1.15rem;
+  color: #222;
+  margin: 0 0 8px 0;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-info p {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1e5f1e;
+  margin: auto 0 0 0; /* Align perfectly to the base of the card */
+}
+
+/* ==========================================================================
+   6. High-Conversion CTA Banner
+   ========================================================================== */
+.cta {
+  margin-top: 80px;
+  padding: 90px 40px;
+  background: linear-gradient(135deg, #1e5f1e 0%, #0e4a0e 100%);
+  color: white;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* Decorative backdrop foliage effect using pure CSS circles */
+.cta::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  z-index: -1;
+}
+
+.cta h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  max-width: 700px;
+  margin: 0 auto 25px auto;
+  line-height: 1.3;
+}
+
+.cta-btn {
+  background: #ffffff;
+  color: #1e5f1e;
+  padding: 15px 36px;
+  font-size: 1.05rem;
+  border: none;
+  border-radius: 30px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
+
+.cta-btn:hover {
+  background: #f4faf4;
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+}
+/* ==========================================================================
+   Home.css - Extended High-Performance Stylesheet
+   ========================================================================== */
+
+/* Hero Upgrades */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.hero-action-cluster {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.secondary-hero-btn {
+  background: transparent;
+  color: #2e7d32;
+  border: 2px solid #2e7d32;
+  padding: 12px 26px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.secondary-hero-btn:hover {
+  background: rgba(46, 125, 50, 0.04);
+}
+
+/* Metric Analytics Ribbon */
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #ffffff;
+  border-top: 1px solid #eef4f0;
+  border-bottom: 1px solid #eef4f0;
+  padding: 30px 8%;
+  text-align: center;
+}
+
+.metric-item h2 {
+  font-size: 2.25rem;
+  color: #1b5e20;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+}
+
+.metric-item p {
+  color: #666;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Feature Cards Icons Layout */
+.icon-wrapper {
+  width: 70px;
+  height: 70px;
+  background: #e8f5e9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+}
+
+.icon-wrapper .icon {
+  font-size: 28px;
+  color: #2e7d32;
+}
+
+/* Care Guide Layout Interlude */
+.care-guide-section {
+  background: #f4faf5;
+  padding: 80px 8%;
+}
+
+.care-guide-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.section-mini-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #2e7d32;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.care-info-panel h2 {
+  font-size: 2.2rem;
+  color: #1e5f1e;
+  margin: 10px 0;
+}
+
+.tip-accordions {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tip-tab {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  border: 1px solid #e1ebe4;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tip-tab h4 {
+  margin: 0;
+  color: #233026;
+  font-size: 1.05rem;
+}
+
+.tip-tab.active {
+  border-left: 4px solid #2e7d32;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.tip-tab p {
+  margin: 10px 0 0 0;
+  font-size: 0.92rem;
+  color: #55665a;
+  line-height: 1.6;
+}
+
+.quiz-teaser-card {
+  background: linear-gradient(135deg, #1e5f1e 0%, #0e4a0e 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(30, 95, 30, 0.15);
+}
+
+.teaser-icon {
+  color: #a2ffd0;
+  margin-bottom: 15px;
+}
+
+.quiz-teaser-card h3 {
+  font-size: 1.4rem;
+  margin: 0 0 12px 0;
+}
+
+.quiz-teaser-card p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 25px;
+}
+
+.quiz-btn {
+  background: white;
+  color: #1e5f1e;
+  border: none;
+  padding: 12px 24px;
+  font-weight: 700;
+  border-radius: 25px;
+  cursor: pointer;
+  width: 100%;
+  transition: 0.2s ease;
+}
+
+.quiz-btn:hover {
+  background: #eef7f2;
+}
+
+/* Functional Tabs CSS Styling */
+.header-titles p {
+  color: #666;
+  margin: 5px 0 0 0;
+  font-size: 0.95rem;
+}
+
+.filter-tabs-container {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 35px;
+  text-transform: capitalize;
+}
+
+.filter-tab-btn {
+  background: #ffffff;
+  border: 1px solid #cedcd2;
+  color: #55665a;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.filter-tab-btn.active, .filter-tab-btn:hover {
+  background: #2e7d32;
+  color: white;
+  border-color: #2e7d32;
+}
+
+/* Product Card Layout Adjustments */
+.product-card .img-container {
+  overflow: hidden;
+  border-radius: 14px;
+  margin-bottom: 15px;
+}
+
+.product-card img {
+  transition: transform 0.5s ease;
+  margin-bottom: 0;
+}
+
+.product-card:hover img {
+  transform: scale(1.06);
+}
+
+.card-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.quick-buy-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2e7d32;
+}
+
+.product-card:hover .quick-buy-link {
+  text-decoration: underline;
+}
+
+.empty-state-grid {
+  grid-column: 1 / -1;
+  padding: 40px;
+  color: #777;
+  font-style: italic;
+}
+
+.cta p {
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 25px;
+}
+
+/* Media Query Adaptations */
+@media (max-width: 992px) {
+  .care-guide-container {
+    grid-template-columns: 1fr;
+  }
+  .metric-strip {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .metric-strip {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+/* ==========================================================================
+   7. Device Specific Media Breakpoints
+   ========================================================================== */
+@media (max-width: 992px) {
+  .hero {
+    padding: 60px 5%;
+  }
+  .hero-content h1 {
+    font-size: 2.6rem;
+  }
+  .hero-img img {
+    width: 400px;
+    height: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column-reverse; /* Puts typography back on top safely on phones */
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .hero-content p {
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .hero-content h1 {
+    font-size: 2.3rem;
+  }
+
+  .hero-img img {
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 340px;
+    height: 260px;
+    border-radius: 20px;
+  }
+
+  .about {
+    padding: 60px 20px 20px 20px;
+  }
+
+  .about h2, .section-header h2, .cta h2 {
+    font-size: 1.8rem;
+  }
+
+  .section-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .cta {
+    padding: 60px 20px;
+  }
+}

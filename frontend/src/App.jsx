@@ -2,6 +2,8 @@ import axios from 'axios';
 import { Outlet } from 'react-router-dom';
 import Navbar from './Components/Navbar';
 import Footer from './Components/Footer';
+
+
 const publicAxiosInstance = axios.create({
   baseURL: 'http://localhost:8088/api/',
   withCredentials: true, 
@@ -9,6 +11,7 @@ const publicAxiosInstance = axios.create({
 
 function App() {
   return (
+   
     <div>
       <Navbar />
       <main className='body'>

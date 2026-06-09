@@ -1,0 +1,36 @@
+/* Product Grid Layout */
+
+.product-grid {
+  width: 90%;
+  margin: 40px auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(340px, 1fr));
+
+  gap: 30px;
+
+  align-items: start;
+}
+
+/* Card */
+
+.plant-card {
+  width: 100%;
+  max-width: 380px;
+  margin: auto;
+
+  background: #fff;
+
+  border-radius: 28px;
+
+  overflow: hidden;
+
+  position: relative;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
+
+  transition: all .35s ease;
+}

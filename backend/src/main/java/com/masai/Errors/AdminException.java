@@ -1,5 +1,6 @@
 package com.masai.Errors;
 
+
 public class AdminException extends Exception{
 
 	public AdminException(String msg) {

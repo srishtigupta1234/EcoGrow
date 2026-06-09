@@ -7,6 +7,6 @@ import com.masai.model.Admin;
 
 @Repository
 public interface AdminDao extends JpaRepository<Admin,Integer> {
-	public Admin findByUsername(String username);
+	public Admin findByEmail(String email);
 
 }

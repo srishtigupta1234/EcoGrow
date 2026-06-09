@@ -5,7 +5,6 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,68 +13,151 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.masai.Errors.*;
+import com.masai.Errors.CustomerException;
+import com.masai.Errors.OrderException;
+import com.masai.Errors.PlantException;
+import com.masai.Errors.PlanterException;
+import com.masai.Errors.SeedException;
 import com.masai.model.Customers;
-import com.masai.model.LoginDTO;
 import com.masai.model.Order;
 import com.masai.model.Plant;
 import com.masai.model.Planter;
 import com.masai.model.Seeds;
 import com.masai.service.CustomerServices;
-import com.masai.service.LoginService;
 
 @RestController
-@RequestMapping("/OPNM/Customer")
+@RequestMapping("/customer")
 public class CustomerController {
-	@Autowired
-	private CustomerServices cService;
-	
-	@Autowired
-	private LoginService lService;
 
-	@PostMapping
-	public ResponseEntity<String> registrationHandler (@RequestBody Customers cs) throws CustomerException {
-		Customers c = cService.createCustomer(cs);
-		return new ResponseEntity<>("Customer registered successfully", HttpStatus.CREATED);
-	}
-	@PostMapping("/order/{key}")
-	public ResponseEntity<Order> placeOrderHandler (@RequestBody Order or, @PathVariable("key") String key) throws OrderException, LoginException{
-		Order c = cService.placeOrder(key, or);
-		return new ResponseEntity<>(c, HttpStatus.CREATED);
-	}
-	@PutMapping("/update/{key}")
-	public ResponseEntity<String> UpdationHandler(Integer id, @RequestBody Customers cs, @PathVariable("key") String key) throws CustomerException, LoginException {
-		Customers c = cService.updateCustomer(id,cs, key);
-		return new ResponseEntity<>("Customer updated successfully", HttpStatus.OK);
-	}
-	@PutMapping("/login")
-	public ResponseEntity<String> LoginHandler( @RequestBody LoginDTO cs) throws LoginException{
-		String c = lService.LogIn(cs);
-		return new ResponseEntity<>(c, HttpStatus.FOUND);
-	}
-	@PutMapping("/logout/{key}/{type}")
-	public ResponseEntity<String> LogoutHandler(@PathVariable("key") String key,@PathVariable("type") String type) throws LoginException {
-		String c = lService.LogOut(key, type);
-		return new ResponseEntity<>(c, HttpStatus.GONE);
-	}
-	@GetMapping("/plants")
-	public ResponseEntity<List<Plant>> GetListOfPlants() throws PlantException {
-		List<Plant> c = cService.getPlants();
-		return new ResponseEntity<>(c,HttpStatus.ACCEPTED);
-	}
-	@GetMapping("/planters")
-	public ResponseEntity<List<Planter>> GetListOfPlanters() throws PlanterException {
-		List<Planter> c = cService.getPlanters();
-		return new ResponseEntity<>(c,HttpStatus.ACCEPTED);
-	}
-	@GetMapping("/seeds")
-	public ResponseEntity<List<Seeds>> GetListOfSeeds() throws SeedException {
-		List<Seeds> c = cService.getSeeds();
-		return new ResponseEntity<>(c,HttpStatus.ACCEPTED);
-	}
-	@GetMapping("/orders/{key}")
-	public ResponseEntity<List<Order>> GetListOfOrder(@PathVariable("key") String key) throws OrderException, LoginException {
-		List<Order> c = cService.getOrders(key);
-		return new ResponseEntity<>(c,HttpStatus.ACCEPTED);
-	}
+        @Autowired
+        private CustomerServices customerService;
+
+        @GetMapping("/profile")
+        public ResponseEntity<Customers> getProfile()
+                        throws CustomerException {
+
+                return ResponseEntity.ok(
+                                customerService.getProfile());
+        }
+
+        // Register Customer
+        @PostMapping("/register")
+        public ResponseEntity<Customers> registerCustomer(
+                        @RequestBody Customers customer)
+                        throws CustomerException {
+
+                Customers savedCustomer = customerService.createCustomer(customer);
+
+                return new ResponseEntity<>(
+                                savedCustomer,
+                                HttpStatus.CREATED);
+        }
+
+        // Update Customer
+        @PutMapping("/update/{customerId}")
+        public ResponseEntity<Customers> updateCustomer(
+                        @PathVariable Integer customerId,
+                        @RequestBody Customers customer)
+                        throws CustomerException {
+
+                Customers updatedCustomer = customerService.updateCustomer(
+                                customerId,
+                                customer);
+
+                return new ResponseEntity<>(
+                                updatedCustomer,
+                                HttpStatus.OK);
+        }
+
+        // Place Order
+        @PostMapping("/orders/{customerId}")
+        public ResponseEntity<Order> placeOrder(
+                        @RequestBody Order order, @PathVariable Integer customerId)
+                        throws OrderException, CustomerException {
+
+                Order savedOrder = customerService.placeOrder(order, customerId);
+
+                return new ResponseEntity<>(
+                                savedOrder,
+                                HttpStatus.CREATED);
+        }
+
+        // Get All Orders of Logged In Customer
+        @GetMapping("/orders")
+        public ResponseEntity<List<Order>> getOrders()
+                        throws OrderException {
+
+                List<Order> orders = customerService.getOrders();
+
+                return new ResponseEntity<>(
+                                orders,
+                                HttpStatus.OK);
+        }
+
+        // Get Plants
+        @GetMapping("/plants")
+        public ResponseEntity<List<Plant>> getPlants()
+                        throws PlantException {
+
+                return ResponseEntity.ok(
+                                customerService.getPlants());
+        }
+
+        // Get Planters
+        @GetMapping("/planters")
+        public ResponseEntity<List<Planter>> getPlanters()
+                        throws PlanterException {
+
+                return ResponseEntity.ok(
+                                customerService.getPlanters());
+        }
+
+        // Get Seeds
+        @GetMapping("/seeds")
+        public ResponseEntity<List<Seeds>> getSeeds()
+                        throws SeedException {
+
+                return ResponseEntity.ok(
+                                customerService.getSeeds());
+        }
+
+        // Get Plant By Id
+        @GetMapping("/plants/{id}")
+        public ResponseEntity<Plant> getPlantById(
+                        @PathVariable Integer id)
+                        throws PlantException {
+
+                return ResponseEntity.ok(
+                                customerService.getPlantById(id));
+        }
+
+        // Get Planter By Id
+        @GetMapping("/planters/{id}")
+        public ResponseEntity<Planter> getPlanterById(
+                        @PathVariable Integer id)
+                        throws PlanterException {
+
+                return ResponseEntity.ok(
+                                customerService.getPlanterById(id));
+        }
+
+        // Get Seed By Id
+        @GetMapping("/seeds/{id}")
+        public ResponseEntity<Seeds> getSeedById(
+                        @PathVariable Integer id)
+                        throws SeedException {
+
+                return ResponseEntity.ok(
+                                customerService.getSeedById(id));
+        }
+
+        @GetMapping("/orders/customer/{customerId}")
+        public ResponseEntity<List<Order>> getCustomerOrders(
+                        @PathVariable Integer customerId)
+                        throws CustomerException, OrderException {
+
+                List<Order> orders = customerService.getOrdersByCustomer(customerId);
+
+                return ResponseEntity.ok(orders);
+        }
 }

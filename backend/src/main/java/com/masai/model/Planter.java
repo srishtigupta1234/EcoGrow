@@ -1,37 +1,36 @@
 package com.masai.model;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Planter {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-	@JsonIgnore
-    private Integer planter_id;
-
-    private Integer planter_height;
+    private Integer id;
+    private String name;
+    private Integer height;
     private Integer capacity;
     private String drainage_holes;
-    private String planter_color;
-    private String planter_shape;
-    private Integer planter_stock;
-    private Double planter_cost;
+    private String color;
+    private String shape;
+    private Integer stock;
+    private Double cost;
+    private String imageUrl;
 
     // 🔁 Many-to-Many with Plant
     @ManyToMany

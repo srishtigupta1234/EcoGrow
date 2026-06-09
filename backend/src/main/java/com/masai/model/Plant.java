@@ -17,23 +17,26 @@ import lombok.NoArgsConstructor;
 
 @Entity
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Plant {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-	@JsonIgnore
-    private Integer plant_id;
-
-    private Integer plant_height;
-    private Integer plant_spread;
+    private Integer id;
+    
+    private Integer height;
+    private Integer spread;
     private String common_name;
     private LocalTime bloom_time;
     private String medicinal_use;
     private String difficulty_level;
     private String temperature;
-    private String type_of_plant;
-    private String plant_description;
-    private Integer plant_stock;
-    private Integer plant_cost;
+    private String type;
+    private String description;
+    private Integer stock;
+    private Integer cost;
+
+    private String imageUrl;
 
     // Planters this plant belongs to (optional backreference)
     @ManyToMany(mappedBy = "plants_list")

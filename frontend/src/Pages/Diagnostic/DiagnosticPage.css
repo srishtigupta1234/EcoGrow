@@ -1,0 +1,341 @@
+/* ==========================================================================
+   DiagnosticPage.css - Interactive Wizard Core Stylesheet
+   ========================================================================== */
+
+.diagnostic-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f4faf6 0%, #eef7f2 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  position: relative;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Navigation elements
+   ========================================================================== */
+.back-to-home {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  background: #ffffff;
+  border: 1px solid #cedcd2;
+  color: #2e7d32;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+  transition: all 0.2s ease;
+}
+
+.back-to-home:hover {
+  background: #2e7d32;
+  color: #ffffff;
+  border-color: #2e7d32;
+  transform: translateX(-3px);
+}
+
+/* ==========================================================================
+   Main Layout Cards
+   ========================================================================== */
+.quiz-card,
+.result-card {
+  width: 100%;
+  max-width: 680px;
+  background: #ffffff;
+  border: 1px solid #e1ebe4;
+  border-radius: 24px;
+  padding: 45px 40px;
+  box-shadow: 0 20px 50px rgba(46, 125, 50, 0.04);
+  box-sizing: border-box;
+  animation: componentFade 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@keyframes componentFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Progress Tracker HUD */
+.progress-container {
+  width: 100%;
+  background: #eef5f0;
+  height: 6px;
+  border-radius: 10px;
+  position: relative;
+  margin-bottom: 35px;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #43a047, #2e7d32);
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.step-counter {
+  position: absolute;
+  right: 0;
+  top: -24px;
+  font-size: 0.85rem;
+  color: #607365;
+  font-weight: 600;
+}
+
+/* Headers typography definitions */
+.question-header h2 {
+  font-size: 1.8rem;
+  color: #1b5e20;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.question-header p {
+  color: #667a66;
+  font-size: 0.98rem;
+  margin: 0 0 30px 0;
+}
+
+/* ==========================================================================
+   Options Grid Structure
+   ========================================================================== */
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.option-card {
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  background: #ffffff;
+  border: 1px solid #e2ece5;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+  position: relative;
+}
+
+.option-icon {
+  font-size: 24px;
+  color: #2e7d32;
+  background: #f0f7f2;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.option-text {
+  flex-grow: 1;
+}
+
+.option-text h3 {
+  margin: 0 0 4px 0;
+  font-size: 1.1rem;
+  color: #233026;
+  font-weight: 600;
+}
+
+.option-text p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #607365;
+}
+
+.arrow-indicator {
+  color: #a0b2a5;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: all 0.2s ease;
+}
+
+/* Option Card Hover and Selection Engine */
+.option-card:hover {
+  border-color: #a3c2ad;
+  background: #fafdfb;
+  transform: translateY(-2px);
+}
+
+.option-card:hover .arrow-indicator {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.option-card:hover .option-icon {
+  background: #2e7d32;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Diagnostic Result Presentation Section
+   ========================================================================== */
+.badge-success {
+  display: inline-block;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.result-header h2 {
+  font-size: 2.1rem;
+  color: #1b5e20;
+  margin: 0 0 10px 0;
+}
+
+.result-header p {
+  color: #607365;
+  font-size: 1rem;
+}
+
+.profile-summary-box {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.summary-pill {
+  background: #f4faf6;
+  border: 1px solid #e2ece5;
+  color: #55665a;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+.summary-pill strong {
+  color: #1b5e20;
+  margin-left: 4px;
+}
+
+.prescription-box {
+  background: #f9fcfb;
+  border: 1px solid #eef4f0;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: left;
+  margin-bottom: 35px;
+}
+
+.prescription-box h3 {
+  margin: 0 0 12px 0;
+  font-size: 1.1rem;
+  color: #1b5e20;
+  font-weight: 600;
+}
+
+.prescription-box p {
+  color: #55665a;
+  line-height: 1.65;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Action Control Row */
+.result-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.view-matches-btn {
+  flex: 1.8;
+  background: linear-gradient(135deg, #2e7d32, #1b5e20);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.15);
+  transition: all 0.2s ease;
+}
+
+.view-matches-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(46, 125, 50, 0.25);
+}
+
+.retake-btn {
+  flex: 1;
+  background: #ffffff;
+  color: #4a5d50;
+  border: 1px solid #cedcd2;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.retake-btn:hover {
+  background: #f5faf7;
+  color: #1b5e20;
+  border-color: #a3c2ad;
+}
+
+/* ==========================================================================
+   Viewport Device Breakpoints
+   ========================================================================== */
+@media (max-width: 768px) {
+  .back-to-home {
+    position: static;
+    margin-bottom: 25px;
+    align-self: flex-start;
+  }
+
+  .quiz-card, .result-card {
+    padding: 30px 20px;
+  }
+
+  .question-header h2 {
+    font-size: 1.45rem;
+  }
+
+  .result-header h2 {
+    font-size: 1.7rem;
+  }
+
+  .result-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .view-matches-btn, .retake-btn {
+    width: 100%;
+    padding: 14px;
+  }
+}

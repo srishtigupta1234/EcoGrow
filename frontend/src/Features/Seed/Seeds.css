@@ -1,0 +1,17 @@
+.seeds-page {
+  width: 100%;
+}
+
+.product-grid {
+  width: 92%;
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fill, minmax(320px, 1fr));
+
+  gap: 35px;
+
+  padding: 40px 0 80px;
+}

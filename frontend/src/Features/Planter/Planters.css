@@ -1,0 +1,76 @@
+/* Planters.css */
+
+.planters-page {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Product Grid */
+
+.product-grid {
+  width: 92%;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+
+  gap: 30px;
+
+  padding: 40px 0 80px;
+}
+
+/* Empty State */
+
+.no-products {
+  text-align: center;
+  padding: 80px 20px;
+  color: #6b7280;
+}
+
+.no-products h2 {
+  color: #14532d;
+  margin-bottom: 10px;
+}
+
+/* Loading */
+
+.loading-container {
+  min-height: 400px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 1.2rem;
+  font-weight: 600;
+
+  color: #15803d;
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+  .product-grid {
+    width: 95%;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(280px, 1fr)
+    );
+
+    width: 95%;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+    width: 94%;
+  }
+}

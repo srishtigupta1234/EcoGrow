@@ -1,0 +1,325 @@
+/* ==========================================================================
+   1. Main Layout & Wrapper
+   ========================================================================== */
+.checkout-container {
+  min-height: 100vh;
+  background: #f5faf6;
+  padding: 40px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.checkout-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.checkout-header h1 {
+  color: #1b5e20;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+.checkout-header p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.checkout-layout {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* ==========================================================================
+   2. Shared Card Styles
+   ========================================================================== */
+.product-card,
+.address-card,
+.summary-card {
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+/* ==========================================================================
+   3. Product Details Section
+   ========================================================================== */
+.product-card {
+  display: flex;
+}
+
+.product-card img {
+  width: 340px;
+  height: 340px;
+  object-fit: cover;
+}
+
+.product-details {
+  padding: 30px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.category-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 8px 14px;
+  border-radius: 30px;
+  margin-bottom: 15px;
+  font-weight: 600;
+  width: fit-content;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+.product-details h2 {
+  margin: 0 0 12px 0;
+  color: #222;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.product-description {
+  color: #666;
+  line-height: 1.6;
+  margin: 0 0 20px 0;
+  font-size: 0.95rem;
+}
+
+/* Metadata Grids & Chips */
+.product-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.product-meta span, 
+.product-meta .meta-chip {
+  background: #f5f5f5;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  color: #444;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+}
+
+.product-meta .meta-chip {
+  background: #eef7f0;
+  color: #388e3c;
+  border: 1px solid rgba(46, 125, 50, 0.1);
+}
+
+/* ==========================================================================
+   4. Quantity Controls Engine
+   ========================================================================== */
+.quantity-section {
+  margin-top: auto; /* Pushes counter block to the bottom of details */
+  padding-top: 25px;
+  border-top: 1px dashed #eee;
+}
+
+.quantity-section h4 {
+  margin: 0 0 12px 0;
+  color: #1b5e20;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.quantity-controls button {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 10px;
+  background: #2e7d32;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quantity-controls button:hover:not(:disabled) {
+  background: #1b5e20;
+  transform: scale(1.05);
+}
+
+.quantity-controls button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.quantity-controls span {
+  min-width: 40px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #222;
+}
+
+/* ==========================================================================
+   5. Address Information
+   ========================================================================== */
+.address-card {
+  margin-top: 25px;
+  padding: 25px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #2e7d32;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 12px;
+}
+
+.address-content h4 {
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+  color: #222;
+  font-weight: 600;
+}
+
+.address-content p {
+  margin: 0 0 6px 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   6. Sidebar Order Summary
+   ========================================================================== */
+.summary-card {
+  padding: 30px;
+  height: fit-content;
+  position: sticky;
+  top: 40px; /* Keeps card locked in place while viewport scrolls */
+}
+
+.summary-card h3 {
+  margin: 0 0 25px 0;
+  color: #1b5e20;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.summary-row span:last-child {
+  color: #222;
+  font-weight: 500;
+}
+
+.secure-box {
+  margin: 20px 0;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 14px;
+  border-radius: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid rgba(46, 125, 50, 0.15);
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 20px;
+  margin-top: 10px;
+  border-top: 2px solid #f0f0f0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #111;
+}
+
+.place-order-btn {
+  width: 100%;
+  border: none;
+  padding: 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2e7d32, #43a047);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  margin-top: 15px;
+}
+
+.place-order-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(46, 125, 50, 0.25);
+  background: linear-gradient(135deg, #1b5e20, #2e7d32);
+}
+
+.place-order-btn:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   7. Responsive Adaptations (Media Queries)
+   ========================================================================== */
+@media (max-width: 992px) {
+  .checkout-container {
+    padding: 20px 15px;
+  }
+
+  .checkout-layout {
+    grid-template-columns: 1fr; /* Stack main contents and sidebar vertical */
+    gap: 25px;
+  }
+
+  .product-card {
+    flex-direction: column;
+  }
+
+  .product-card img {
+    width: 100%;
+    height: 280px;
+  }
+
+  .product-details {
+    padding: 24px;
+  }
+
+  .summary-card {
+    position: static; /* Disable sticky pinning on smaller dashboards */
+  }
+}
+.place-order-btn:disabled {
+  background: #bdbdbd;
+  cursor: not-allowed;
+}

@@ -1,0 +1,314 @@
+/* ==========================================================================
+   About.css - Premium White-Greenish Minimalist Layout
+   ========================================================================== */
+
+.about-wrapper {
+  background-color: #ffffff;
+  color: #2e3d32;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   1. Dynamic Hero Header Section
+   ========================================================================== */
+.about-hero {
+  background: linear-gradient(135deg, #f3faf5 0%, #eef7f1 100%);
+  padding: 100px 8% 70px 8%;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.about-subtitle-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #dbeae0;
+  color: #2e7d32;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.02);
+}
+
+.about-hero h1 {
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: #1b5e20;
+  margin: 0 0 15px 0;
+  letter-spacing: -1px;
+}
+
+.about-hero h1 span {
+  color: #0e4a0e;
+  position: relative;
+}
+
+.about-hero p {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #556b55;
+}
+
+/* ==========================================================================
+   2. Professional Metric Ribbon
+   ========================================================================== */
+.about-stats-ribbon {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #ffffff;
+  border-top: 1px solid #edf4f0;
+  border-bottom: 1px solid #edf4f0;
+  padding: 35px 8%;
+  text-align: center;
+}
+
+.stat-node h3 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #2e7d32;
+  margin: 0 0 4px 0;
+}
+
+.stat-node p {
+  color: #607365;
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* ==========================================================================
+   3. Split Main Presentation Block
+   ========================================================================== */
+.about-main {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 80px;
+  padding: 90px 8%;
+  align-items: center;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.about-left {
+  position: relative;
+}
+
+.about-left img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.06);
+  position: relative;
+  z-index: 2;
+}
+
+/* Structural offset bounding frame */
+.image-card-accent {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 120px;
+  height: 120px;
+  border-left: 4px solid #cedcd2;
+  border-top: 4px solid #cedcd2;
+  border-radius: 24px 0 0 0;
+  z-index: 1;
+}
+
+.content-block {
+  margin-bottom: 35px;
+}
+
+.about-right h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #1b5e20;
+  margin: 0 0 12px 0;
+}
+
+.about-right p {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: #55665a;
+  margin: 0;
+}
+
+/* High Contrast Structured Features List */
+.why-us-block {
+  margin-top: 40px;
+  background: #fafdfa;
+  border: 1px solid #ebf4ee;
+  border-radius: 20px;
+  padding: 30px;
+}
+
+.why-us-block h2 {
+  font-size: 1.25rem;
+  margin-bottom: 20px;
+}
+
+.why-us-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.why-us-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: #233026;
+  font-weight: 500;
+}
+
+.check-icon {
+  color: #2e7d32;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+
+/* Call to Action Button Alignment */
+.about-btn {
+  margin-top: 40px;
+  background: linear-gradient(135deg, #2e7d32, #1b5e20);
+  color: #ffffff;
+  border: none;
+  padding: 16px 36px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(46, 125, 50, 0.15);
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.about-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(46, 125, 50, 0.25);
+  background: linear-gradient(135deg, #1b5e20, #0e4a0e);
+}
+
+/* ==========================================================================
+   4. Core Values Card Deck
+   ========================================================================== */
+.about-values {
+  background: #fafdfa;
+  padding: 90px 8%;
+  border-top: 1px solid #edf4f0;
+}
+
+.values-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.values-header h2 {
+  font-size: 2.2rem;
+  color: #1b5e20;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+}
+
+.values-header p {
+  color: #607365;
+  font-size: 1.05rem;
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.value-card {
+  background: #ffffff;
+  border: 1px solid rgba(199, 230, 195, 0.35);
+  border-radius: 20px;
+  padding: 40px 30px;
+  text-align: left;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.01);
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.value-card:hover {
+  transform: translateY(-6px);
+  border-color: #cedcd2;
+  box-shadow: 0 15px 40px rgba(46, 125, 50, 0.05);
+}
+
+.val-icon-box {
+  width: 56px;
+  height: 56px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 24px;
+}
+
+.value-card h3 {
+  font-size: 1.25rem;
+  color: #1e5f1e;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+}
+
+.value-card p {
+  color: #607365;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ==========================================================================
+   5. Media Query Responsive Viewports
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .about-main {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  .about-left img {
+    height: 400px;
+  }
+  .value-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero h1 {
+    font-size: 2.4rem;
+  }
+  .about-stats-ribbon {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 25px 5%;
+  }
+  .why-us-grid {
+    grid-template-columns: 1fr;
+  }
+  .values-header h2 {
+    font-size: 1.8rem;
+  }
+}

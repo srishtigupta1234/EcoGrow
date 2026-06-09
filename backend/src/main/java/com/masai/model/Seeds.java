@@ -16,22 +16,24 @@ import lombok.NoArgsConstructor;
 
 @Entity
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Seeds {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-	@JsonIgnore
-    private Integer seed_id;
+    private Integer id;
+    private String imageUrl;
 
-    private String seed_name;
+    private String name;
     private LocalTime bloom_time;
     private String watering;
     private String difficulty_level;
     private String temperature;
-    private String type_of_seeds;
-    private String seeds_description;
-    private Integer seeds_stock;
-    private Boolean seeds_powerpack;
-    private Integer price;
+    private String type;
+    private String description;
+    private Integer stock;
+    private Boolean powerpack;
+    private Integer cost;
 
     @ManyToMany(mappedBy = "seeds_list")
 	@JsonIgnore

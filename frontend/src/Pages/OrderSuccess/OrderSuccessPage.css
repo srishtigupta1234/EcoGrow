@@ -1,0 +1,420 @@
+/* ===========================
+   SUCCESS PAGE
+=========================== */
+
+.success-page {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #f5fbf6 0%,
+    #eef8f0 50%,
+    #e7f5ea 100%
+  );
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Decorative Circles */
+
+.success-page::before,
+.success-page::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 0;
+}
+
+.success-page::before {
+  width: 350px;
+  height: 350px;
+  background: rgba(76, 175, 80, 0.15);
+  top: -100px;
+  left: -100px;
+}
+
+.success-page::after {
+  width: 400px;
+  height: 400px;
+  background: rgba(129, 199, 132, 0.15);
+  bottom: -120px;
+  right: -120px;
+}
+
+/* ===========================
+   SUCCESS CARD
+=========================== */
+
+.success-card {
+  width: 100%;
+  max-width: 850px;
+
+  background: #ffffff;
+  border-radius: 30px;
+
+  padding: 45px;
+
+  position: relative;
+  z-index: 2;
+
+  box-shadow:
+    0 20px 45px rgba(76, 175, 80, 0.08),
+    0 8px 18px rgba(0, 0, 0, 0.05);
+
+  border: 1px solid #e6f2e8;
+
+  animation: fadeUp 0.7s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================
+   ORDER CONFIRMED BADGE
+=========================== */
+
+.success-card::before {
+  content: "✓ ORDER CONFIRMED";
+
+  position: absolute;
+  top: -15px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  background: #e8f5e9;
+  color: #2e7d32;
+
+  padding: 10px 22px;
+
+  border-radius: 50px;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  box-shadow: 0 8px 20px rgba(46, 125, 50, 0.12);
+}
+
+/* ===========================
+   SUCCESS ICON
+=========================== */
+
+.success-icon {
+  display: flex;
+  justify-content: center;
+
+  color: #2e7d32;
+
+  margin-bottom: 20px;
+
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ===========================
+   TITLE
+=========================== */
+
+.success-card h1 {
+  text-align: center;
+
+  color: #1b5e20;
+
+  font-size: 2.6rem;
+  font-weight: 700;
+
+  margin-bottom: 12px;
+}
+
+.success-subtitle {
+  text-align: center;
+
+  color: #5f6f65;
+
+  font-size: 1rem;
+
+  margin-bottom: 10px;
+}
+
+.delivery-message {
+  text-align: center;
+
+  color: #7a8a7d;
+
+  font-size: 0.95rem;
+
+  margin-bottom: 25px;
+}
+
+/* ===========================
+   DIVIDER
+=========================== */
+
+.success-divider {
+  height: 1px;
+  background: #edf2ee;
+  margin: 30px 0;
+}
+
+/* ===========================
+   PRODUCT IMAGE
+=========================== */
+
+.success-product {
+  display: flex;
+  justify-content: center;
+
+  margin-bottom: 25px;
+}
+
+.success-product img {
+  width: 220px;
+  height: 220px;
+
+  object-fit: cover;
+
+  border-radius: 22px;
+
+  border: 4px solid #f1f8f2;
+
+  box-shadow:
+    0 15px 35px rgba(46, 125, 50, 0.12);
+
+  transition: 0.3s;
+}
+
+.success-product img:hover {
+  transform: translateY(-5px);
+}
+
+/* ===========================
+   ORDER DETAILS
+=========================== */
+
+.order-details {
+  background: #f9fcf9;
+
+  border: 1px solid #e6f2e8;
+
+  border-radius: 20px;
+
+  padding: 25px;
+
+  margin-top: 20px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 0;
+
+  border-bottom: 1px solid #edf2ee;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-row span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #607d63;
+
+  font-weight: 500;
+}
+
+.detail-row strong {
+  color: #1b4332;
+}
+
+.total {
+  margin-top: 10px;
+  padding-top: 18px;
+
+  border-top: 2px solid #dfeee1;
+
+  font-size: 1.15rem;
+  font-weight: 700;
+
+  color: #2e7d32;
+}
+
+/* ===========================
+   PRODUCT INFO
+=========================== */
+
+.product-info-box {
+  margin-top: 25px;
+
+  background: #f9fcf9;
+
+  border: 1px solid #e6f2e8;
+
+  border-radius: 20px;
+
+  padding: 25px;
+}
+
+.product-info-box h3 {
+  color: #2e7d32;
+  margin-bottom: 12px;
+}
+
+.product-info-box p {
+  color: #5f6f65;
+  line-height: 1.7;
+}
+
+/* ===========================
+   TAGS
+=========================== */
+
+.product-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.product-tags span {
+  background: #e8f5e9;
+
+  color: #2e7d32;
+
+  padding: 8px 14px;
+
+  border-radius: 50px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ===========================
+   ACTION BUTTONS
+=========================== */
+
+.success-actions {
+  display: flex;
+  gap: 15px;
+
+  margin-top: 35px;
+}
+canvas {
+  position: fixed !important;
+  inset: 0;
+  z-index: 99999 !important;
+  pointer-events: none;
+}
+
+.continue-btn,
+.home-btn {
+  flex: 1;
+
+  border: none;
+
+  padding: 15px;
+
+  border-radius: 14px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.continue-btn {
+  background: linear-gradient(
+    135deg,
+    #2e7d32,
+    #43a047
+  );
+
+  color: white;
+}
+
+.continue-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 24px rgba(46, 125, 50, 0.22);
+}
+
+.home-btn {
+  background: #f3f7f4;
+
+  color: #2e7d32;
+
+  border: 1px solid #dcecdc;
+}
+
+.home-btn:hover {
+  background: #edf7ef;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 768px) {
+  .success-card {
+    padding: 30px 20px;
+  }
+
+  .success-card h1 {
+    font-size: 2rem;
+  }
+
+  .success-product img {
+    width: 180px;
+    height: 180px;
+  }
+
+  .success-actions {
+    flex-direction: column;
+  }
+
+  .detail-row {
+    font-size: 14px;
+  }
+}
